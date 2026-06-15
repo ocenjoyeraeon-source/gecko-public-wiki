@@ -1,0 +1,59 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>SCHEMA.md — Gecko Wiki</title>
+<link rel='stylesheet' href='assets/style.css'>
+<main>
+<nav><a href='HOME.html'>Gecko Wiki Home</a> · <a href='wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-wiki-schema">Gecko Wiki Schema</h1>
+<h2 id="purpose">Purpose</h2>
+<p>This wiki is repo-native durable knowledge for Gecko. It is not a scratchpad and not a replacement for specs. It is the orientation layer between a cold agent and the project.</p>
+<h2 id="page-types">Page types</h2>
+<ul>
+<li><code>HOME.md</code>: entrypoint and navigation.</li>
+<li><code>architecture/*</code>: system structure, service boundaries, ports, data flow.</li>
+<li><code>runbooks/*</code>: exact operational workflows and verification steps.</li>
+<li><code>concepts/*</code>: cross-cutting project ideas and invariants.</li>
+<li><code>features/*</code>: feature-specific maps from product intent → specs → code → tests.</li>
+<li><code>agents/*</code>: agent onboarding, rules, pitfalls, and proof requirements.</li>
+<li><code>logs/*</code>: durable decisions and unresolved questions. No temporary task logs.</li>
+</ul>
+<h2 id="page-conventions">Page conventions</h2>
+<p>Each feature page should include:</p>
+<ol>
+<li>What the feature is.</li>
+<li>Canonical specs/docs.</li>
+<li>Primary source files.</li>
+<li>Tests/verification paths.</li>
+<li>Known pitfalls.</li>
+<li>Current status source, not just a stale prose claim.</li>
+</ol>
+<p>Each runbook should include:</p>
+<ol>
+<li>When to use it.</li>
+<li>Commands or tools.</li>
+<li>Expected healthy output.</li>
+<li>Failure modes.</li>
+<li>Verification before reporting done.</li>
+</ol>
+<h2 id="what-belongs-here">What belongs here</h2>
+<ul>
+<li>Durable architecture facts.</li>
+<li>Agent onboarding rules.</li>
+<li>Hard-won pitfalls.</li>
+<li>Canonical paths and command patterns.</li>
+<li>Cross-feature concepts.</li>
+<li>Decisions that future agents should not relitigate.</li>
+</ul>
+<h2 id="what-does-not-belong-here">What does not belong here</h2>
+<ul>
+<li>Secrets/API keys/tokens/passwords.</li>
+<li>Huge generated reports.</li>
+<li>Temporary session progress.</li>
+<li>One-off TODO lists that will be stale in a week.</li>
+<li>Duplicated full specs; link to <code>specs/</code> instead.</li>
+</ul>
+<h2 id="updating-rule">Updating rule</h2>
+<p>If an agent learns a durable Gecko fact while working, it should update the relevant wiki page in the same change set. If the fact is only temporary progress, leave it out.</p>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

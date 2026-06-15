@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>runbooks/spec-pipeline.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-spec-pipeline-runbook">Gecko Spec Pipeline Runbook</h1>
+<h2 id="overview">Overview</h2>
+<p>Gecko uses a 6-stage pipeline:</p>
+<ol>
+<li>Stage 1 — Genesis: manual/user-triggered spec creation.</li>
+<li>Stage 2 — Grind: automatic model ping-pong.</li>
+<li>Stage 3 — Refinement: automatic cross-auditor refinement.</li>
+<li>Stage 4 — Final Boss: GPT-5.5 xhigh through the local Codex queue.</li>
+<li>Stage 5 — Build: manual/user-triggered implementation.</li>
+<li>Stage 6 — Testing: automatic multi-agent testing after build.</li>
+</ol>
+<p>Stage 1 and Stage 5 are manual gates. Never trigger them without explicit user request.</p>
+<h2 id="key-files">Key files</h2>
+<ul>
+<li><code>GECKO.md</code> — canonical full pipeline reference.</li>
+<li><code>specs/audit-status.json</code> — live per-spec stage state.</li>
+<li><code>specs/*-audit-log.md</code> — canonical audit logs.</li>
+<li><code>scripts/start_spec_loops.py</code> — watchdog/supervisor.</li>
+<li><code>scripts/openrouter_spec_loop.py</code> — Stage 2.</li>
+<li><code>scripts/stage3_refinement.py</code> — Stage 3.</li>
+<li><code>scripts/pipeline_automator.py</code> — Stages 2-5 orchestration / Stage 4.</li>
+<li><code>scripts/codex_queue_server.py</code> and <code>scripts/codex_queue_worker.py</code> — GPT-5.5 queue.</li>
+<li><code>scripts/stage6_testing.py</code> — Stage 6.</li>
+</ul>
+<h2 id="status-check">Status check</h2>
+<pre><code class="language-bash">python3 - &lt;&lt;'PY'
+import json
+from collections import Counter
+with open('specs/audit-status.json') as f:
+    data=json.load(f)
+specs=data.get('specs', data)
+counts=Counter(v.get('pipeline_stage','unknown') for v in specs.values() if isinstance(v, dict))
+for stage,n in sorted(counts.items()):
+    print(f'{stage}: {n}')
+PY
+</code></pre>
+<h2 id="codex-queue-health">Codex queue health</h2>
+<pre><code class="language-bash">curl -s http://localhost:9999/health
+curl -s http://localhost:9999/jobs
+ps aux | grep codex_queue_worker | grep -v grep
+</code></pre>
+<h2 id="key-pitfalls">Key pitfalls</h2>
+<ul>
+<li>Stage 4 must use GPT-5.5 xhigh via local Codex queue only.</li>
+<li>Do not use OpenRouter GPT/GPT-5/GPT-5.5 for Gecko pipeline work.</li>
+<li>Do not create artificial pass ceilings that block convergence.</li>
+<li>Audit logs and <code>audit-status.json</code> are canonical for spec stage transitions.</li>
+<li>Builds are sweeping changes; Stage 5 remains manual.</li>
+</ul>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

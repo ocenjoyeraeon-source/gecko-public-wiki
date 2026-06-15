@@ -1,0 +1,67 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>HOME.md — Gecko Wiki</title>
+<link rel='stylesheet' href='assets/style.css'>
+<main>
+<nav><a href='HOME.html'>Gecko Wiki Home</a> · <a href='wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-wiki-home">Gecko Wiki Home</h1>
+<p><em>Last seeded: 2026-06-14 Sunday 19:47 PDT</em></p>
+<p>This is the repo-native operating wiki for Gecko. It exists so a fresh agent can land in the canonical workspace, understand the project, and avoid repeating old mistakes before touching code.</p>
+<h2 id="mandatory-agent-orientation-order">Mandatory agent orientation order</h2>
+<ol>
+<li>Read <code>GECKO.md</code> — canonical single source of truth when conflicts exist.</li>
+<li>Read this file: <code>wiki/HOME.md</code>.</li>
+<li>Read <code>wiki/agents/orientation.md</code> and <code>wiki/agents/rules.md</code>.</li>
+<li>Read the relevant feature/concept pages under <code>wiki/features/</code> and <code>wiki/concepts/</code>.</li>
+<li>Check live repo state:
+   - <code>git status --short</code>
+   - <code>specs/audit-status.json</code>
+   - <code>current-state.md</code>
+   - relevant source/tests/specs.</li>
+<li>Only then edit code/specs/wiki.</li>
+</ol>
+<h2 id="canonical-workspace">Canonical workspace</h2>
+<p><code>/Users/oc/Documents/code/gecko-save-state-2026-04-05-1529</code></p>
+<p>Do not use hidden worktrees, backup clones, or <code>/private/tmp</code> clones for normal Gecko work. The canonical workspace is the only normal coding location.</p>
+<h2 id="what-gecko-is">What Gecko is</h2>
+<p>Gecko is an AI-powered DAW:</p>
+<ul>
+<li>Frontend: Svelte + TypeScript, Vite on <code>:5173</code></li>
+<li>Desktop shell: Tauri</li>
+<li>Audio engine: C++/CMake/JUCE, WebSocket on <code>:9847</code></li>
+<li>TTS service: Python on <code>:9848</code></li>
+<li>Codex queue: Python service on <code>:9999</code></li>
+<li>Mobile audio: JS/WebAudio/AudioWorklet, separate from the C++ engine</li>
+</ul>
+<h2 id="wiki-map">Wiki map</h2>
+<ul>
+<li><code>wiki/SCHEMA.md</code> — page conventions and canonical source priority.</li>
+<li><code>wiki/current-state.md</code> — durable status summary and status refresh commands.</li>
+<li><code>wiki/architecture/overview.md</code> — system shape, services, repo layout.</li>
+<li><code>wiki/runbooks/dev-runbook.md</code> — run/build/test/restart basics.</li>
+<li><code>wiki/runbooks/spec-pipeline.md</code> — 6-stage pipeline operating notes.</li>
+<li><code>wiki/runbooks/public-wiki-hosting.md</code> — publishing this wiki as a hosted URL for GPT/ChatGPT consultation.</li>
+<li><code>wiki/concepts/spec-loop.md</code> — Gecko's feature/spec lifecycle.</li>
+<li><code>wiki/concepts/evidence-passport.md</code> — proof expectations before reporting done.</li>
+<li><code>wiki/features/index.md</code> — feature index and source/spec pointers.</li>
+<li><code>wiki/features/final-form.md</code> — Final Form drums/shootout invariants.</li>
+<li><code>wiki/agents/orientation.md</code> — exactly what a new agent should do first.</li>
+<li><code>wiki/agents/rules.md</code> — hard guardrails and common failure modes.</li>
+<li><code>wiki/logs/decisions.md</code> — durable decisions worth preserving.</li>
+<li><code>wiki/logs/open-questions.md</code> — unresolved questions/blockers.</li>
+</ul>
+<h2 id="source-priority">Source priority</h2>
+<p>If documents conflict, use this order:</p>
+<ol>
+<li><code>GECKO.md</code></li>
+<li><code>AGENTS.md</code></li>
+<li><code>wiki/</code> pages</li>
+<li><code>current-state.md</code></li>
+<li><code>specs/audit-status.json</code> for live per-spec pipeline status</li>
+<li><code>specs/TRACKER.md</code> and individual specs</li>
+<li>Code/tests/runtime behavior</li>
+</ol>
+<p><code>specs/audit-status.json</code> can be more current than narrative docs for pipeline stages. Runtime behavior beats all docs for bug reports.</p>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

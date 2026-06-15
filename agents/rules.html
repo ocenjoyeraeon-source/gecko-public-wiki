@@ -1,0 +1,41 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>agents/rules.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-agent-rules">Gecko Agent Rules</h1>
+<p>This page distills the rules future agents most often violate.</p>
+<h2 id="hard-rules">Hard rules</h2>
+<ul>
+<li>Use the canonical workspace only: <code>/Users/oc/Documents/code/gecko-save-state-2026-04-05-1529</code>.</li>
+<li><code>main</code> is the normal working branch. Do not create side branches/worktrees unless explicitly requested.</li>
+<li>Do not tell the user to run terminal commands. Run tooling yourself.</li>
+<li>Do not auto-trigger Stage 1 Genesis or Stage 5 Build without explicit user request.</li>
+<li>Do not make UI/UX changes without surfacing the direction to the user first.</li>
+<li>Do not report UI work done without visual/runtime verification.</li>
+<li>Do not use Anthropic API for Opus/Sonnet/Haiku; use the <code>claude</code> CLI subscription path if those models are required.</li>
+<li>Do not use OpenRouter GPT/GPT-5/GPT-5.5 for Gecko spec-loop work; use local Codex/GPT route or report a blocker.</li>
+</ul>
+<h2 id="runtime-scope">Runtime scope</h2>
+<p>Every product change should treat both as in scope unless narrowed:</p>
+<ul>
+<li>Browser/Vite app on <code>:5173</code></li>
+<li>Gecko Desktop/Tauri app</li>
+</ul>
+<p>If a bug reproduces only in one runtime, document that explicitly.</p>
+<h2 id="mobile-audio-warning">Mobile audio warning</h2>
+<p>Mobile audio is JS/WebAudio/AudioWorklet and is separate from the C++ engine. C++ fixes do not fix mobile audio bugs unless the mobile path actually calls into that code.</p>
+<h2 id="save-state-discipline">Save-state discipline</h2>
+<p>Before risky work, create a checkpoint commit. When the user is happy, push so GitHub becomes recoverable save-state. Do not delete save-state tags.</p>
+<h2 id="proof-requirement">Proof requirement</h2>
+<p>Every completion report should include exact proof:</p>
+<ul>
+<li>files changed</li>
+<li>tests/commands run</li>
+<li>runtime/browser/desktop verification when relevant</li>
+<li>known remaining risks</li>
+</ul>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

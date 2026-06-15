@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>concepts/evidence-passport.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="concept-evidence-passport">Concept: Evidence Passport</h1>
+<p>An evidence passport is the proof bundle an agent should carry before saying Gecko work is done.</p>
+<h2 id="minimum-evidence">Minimum evidence</h2>
+<ul>
+<li>Exact changed files.</li>
+<li>Exact commands/tests/builds run.</li>
+<li>Exit codes or result summaries.</li>
+<li>Runtime evidence for UI/audio behavior.</li>
+<li>Screenshots for layout/UI changes.</li>
+<li>Remaining risks or unverified paths.</li>
+</ul>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>The user strongly dislikes reports where tests pass but real use is broken. Static checks are not enough for Gecko product work.</p>
+<h2 id="runtime-specific-evidence">Runtime-specific evidence</h2>
+<ul>
+<li>Browser/Vite work: verify in Chrome/Vite.</li>
+<li>Desktop work: verify in Gecko Desktop/Tauri.</li>
+<li>Mobile audio work: verify the WebAudio/AudioWorklet path, not just C++.</li>
+<li>Engine work: verify engine service/build and downstream UI behavior where applicable.</li>
+</ul>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

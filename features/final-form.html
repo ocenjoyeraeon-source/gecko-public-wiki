@@ -1,0 +1,38 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>features/final-form.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="feature-final-form-drums">Feature: Final Form Drums</h1>
+<p>Final Form is Gecko's drum realism track: source-anchored, physically plausible rendering, shootouts, and strict repeated-hit realism rules.</p>
+<h2 id="canonical-docs">Canonical docs</h2>
+<ul>
+<li><code>specs/final-form/SHOOTOUT_RESULTS.md</code></li>
+<li><code>specs/final-form/CURRENT_OFFICIAL_SNARE_ALGORITHM.md</code></li>
+<li><code>specs/final-form/AI_SNARE_COMPLETION_PIPELINE.md</code></li>
+<li><code>specs/final-form/SNARE_RR_REALISM_RULES.md</code></li>
+<li><code>specs/final-form/ACOUSTIC_REALISM_GOAL_LEDGER.md</code></li>
+<li><code>specs/final-form/ACOUSTIC_SOURCE_CORPUS.md</code></li>
+<li><code>specs/final-form-drums-v2.md</code></li>
+<li><code>specs/research/final-form-drums-research.md</code></li>
+<li><code>specs/research/final-form-drums-training-strategy.md</code></li>
+</ul>
+<h2 id="hard-invariant-snare-repeated-hit-realism">Hard invariant: snare repeated-hit realism</h2>
+<p>Do not fake repeated-hit realism by secretly altering:</p>
+<ul>
+<li>MIDI timing</li>
+<li>MIDI velocity</li>
+<li>hit order</li>
+<li>loop rotation</li>
+<li>velocity accents</li>
+</ul>
+<p>The same MIDI loop must keep the same timing and intended accents on every pass. Realism changes must happen inside deterministic DSP/physical-state rendering.</p>
+<p>Allowed realism levers include contact type, pressure state, source-derived buzz/partial strokes, resonator memory, and round-robin timbre. Velocity remains the user's accent authority.</p>
+<h2 id="shootout-rule">Shootout rule</h2>
+<p>Before sending a Final Form shootout link, update <code>specs/final-form/SHOOTOUT_RESULTS.md</code> with public link/local artifact/telemetry/purpose/pending decision. After the user votes, parse telemetry and record winner/tally/timestamp/follow-up.</p>
+<h2 id="timing-rule">Timing rule</h2>
+<p>Loopable shootout patterns must be BPM-locked to integer 4/4 bars and scheduled with absolute Web Audio timing. Do not rely on chained <code>setTimeout</code> drift.</p>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

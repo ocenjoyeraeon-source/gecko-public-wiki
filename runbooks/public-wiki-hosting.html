@@ -1,0 +1,72 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>runbooks/public-wiki-hosting.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="runbook-public-hosted-gecko-wiki">Runbook: Public Hosted Gecko Wiki</h1>
+<p>Purpose: publish the repo-native <code>wiki/</code> as a stable web URL that can be handed to GPT-5.5 Pro / ChatGPT voice chats so they can quickly orient on Gecko without needing local filesystem access.</p>
+<h2 id="current-target">Current target</h2>
+<p>Canonical source remains repo-local:</p>
+<pre><code class="language-text">/Users/oc/Documents/code/gecko-save-state-2026-04-05-1529/wiki/
+</code></pre>
+<p>The hosted copy is a read-only mirror for external model consultation. Do not make the hosted site the source of truth.</p>
+<h2 id="publicprivate-boundary">Public/private boundary</h2>
+<p>Before publishing, audit the wiki for:</p>
+<ul>
+<li>secrets, API keys, tokens, passwords</li>
+<li>private email addresses or account identifiers</li>
+<li>private Tailscale/local URLs that should not be public</li>
+<li>absolute local paths that are harmless for agents but unnecessary for public readers</li>
+<li>paid-service account details or billing data</li>
+</ul>
+<p>The current wiki scaffold is intended as operational orientation, not source-code exfiltration. Do <strong>not</strong> publish full source files, generated reports, private logs, <code>.env</code> files, or raw build artifacts.</p>
+<h2 id="recommended-publishing-model">Recommended publishing model</h2>
+<p>Use a static site mirror:</p>
+<ol>
+<li>Keep Markdown in <code>wiki/</code> as canonical.</li>
+<li>Build a static/public copy from <code>wiki/</code>.</li>
+<li>Deploy only the static/public copy to the hosting provider.</li>
+<li>Share the public <code>HOME</code> URL with GPT-5.5 Pro.</li>
+</ol>
+<p>For GPT/ChatGPT browsing reliability, prefer plain server-rendered HTML or direct raw Markdown URLs over heavy client-side apps. Avoid requiring login if the goal is to let ChatGPT fetch it during voice chat; authenticated pages often fail in model browsers.</p>
+<h2 id="url-shape">URL shape</h2>
+<p>Ideal public URLs:</p>
+<pre><code class="language-text">https://&lt;domain&gt;/gecko/
+https://&lt;domain&gt;/gecko/HOME.html
+https://&lt;domain&gt;/gecko/wiki/HOME.md
+</code></pre>
+<p>If multiple project wikis are hosted, use:</p>
+<pre><code class="language-text">https://&lt;domain&gt;/projects/gecko/
+https://&lt;domain&gt;/projects/yugioh-goat/
+</code></pre>
+<h2 id="hosting-provider-requirements">Hosting provider requirements</h2>
+<p>The paid hosting service only needs one of these:</p>
+<ul>
+<li>static file hosting, or</li>
+<li>a simple web root over SFTP/SSH, or</li>
+<li>Git-backed static deploys, or</li>
+<li>any Node/Python app host that can serve static files.</li>
+</ul>
+<p>Do not choose a database-backed CMS for this. The wiki should stay repo-native and generated from Markdown.</p>
+<h2 id="deployment-checklist">Deployment checklist</h2>
+<ol>
+<li>Refresh repo-local wiki pages from current docs/specs.</li>
+<li>Run a public-content audit.</li>
+<li>Generate static/public copy.</li>
+<li>Upload/deploy to hosting provider.</li>
+<li>Open the public URL from a clean browser/session.</li>
+<li>Ask GPT-5.5 Pro to summarize <code>HOME</code> + <code>agents/orientation</code> from the public URL as a smoke test.</li>
+<li>Record the final public URL in this file and in <code>wiki/HOME.md</code>.</li>
+</ol>
+<h2 id="hosted-url">Hosted URL</h2>
+<p>Not set yet. Email/Gmail access is currently blocked by a passkey prompt, so the paid hosting provider has not been identified.</p>
+<p>Once the provider is known, add:</p>
+<pre><code class="language-text">Provider: &lt;name&gt;
+Dashboard: &lt;dashboard URL&gt;
+Public Gecko Wiki: &lt;public URL&gt;
+Deploy method: &lt;SFTP/Git/static upload/etc.&gt;
+</code></pre>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

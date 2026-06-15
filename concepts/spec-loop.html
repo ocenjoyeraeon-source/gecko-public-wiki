@@ -1,0 +1,36 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>concepts/spec-loop.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="concept-gecko-spec-loop">Concept: Gecko Spec Loop</h1>
+<p>Gecko is built spec-first. A feature should not jump straight to implementation unless the user explicitly asks for a narrow tactical fix.</p>
+<h2 id="normal-lifecycle">Normal lifecycle</h2>
+<ol>
+<li>Product idea or bug repair target.</li>
+<li>Spec creation / update.</li>
+<li>Automated audit/refinement loop.</li>
+<li>Final Boss quality gate.</li>
+<li>Manual build trigger.</li>
+<li>Automated testing and fix loop.</li>
+<li>Runtime/user-facing verification.</li>
+</ol>
+<h2 id="why-this-exists">Why this exists</h2>
+<p>Gecko has many interacting systems: UI, desktop shell, C++ engine, mobile audio, ML/audio scripts, TTS, and agent automation. Specs prevent agents from building generic or half-integrated features.</p>
+<h2 id="manual-gates">Manual gates</h2>
+<ul>
+<li>Stage 1 Genesis: do not auto-start without explicit user request.</li>
+<li>Stage 5 Build: do not auto-start without explicit user request.</li>
+</ul>
+<h2 id="done-means">Done means</h2>
+<ul>
+<li>Spec matches intended behavior.</li>
+<li>Code integrates with the right runtime path.</li>
+<li>Tests/build pass where relevant.</li>
+<li>Runtime verification exists for user-visible behavior.</li>
+<li>Wiki/spec docs are updated if durable knowledge changed.</li>
+</ul>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

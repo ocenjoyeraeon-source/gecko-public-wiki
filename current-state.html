@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>current-state.md — Gecko Wiki</title>
+<link rel='stylesheet' href='assets/style.css'>
+<main>
+<nav><a href='HOME.html'>Gecko Wiki Home</a> · <a href='wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-current-state">Gecko Current State</h1>
+<p>This page is a stable orientation summary. For exact live status, refresh from the canonical sources listed below.</p>
+<h2 id="canonical-live-sources">Canonical live sources</h2>
+<ul>
+<li>Project authority: <code>GECKO.md</code></li>
+<li>Agent guardrails: <code>AGENTS.md</code></li>
+<li>Narrative status: <code>current-state.md</code></li>
+<li>Feature tracker: <code>specs/TRACKER.md</code></li>
+<li>Per-spec pipeline state: <code>specs/audit-status.json</code></li>
+</ul>
+<h2 id="pipeline-version">Pipeline version</h2>
+<p>Gecko currently uses a 6-stage spec pipeline:</p>
+<ol>
+<li>Genesis — manual / explicit auto-genesis</li>
+<li>Grind — automatic model ping-pong</li>
+<li>Refinement — automatic cross-auditor loop</li>
+<li>Final Boss — GPT-5.5 xhigh via local Codex queue only</li>
+<li>Build — manual user-triggered</li>
+<li>Testing — automatic after build</li>
+</ol>
+<p>Stage 1 and Stage 5 are manual boundaries. Do not cross them without explicit user request.</p>
+<h2 id="always-active-specs-from-current-statemd">Always-active specs from <code>current-state.md</code></h2>
+<p>These specs are listed as needing active audit loops:</p>
+<ul>
+<li><code>specs/sound-palette-v1.md</code></li>
+<li><code>specs/jam-session-quantization-v1.md</code></li>
+<li><code>specs/autopilot-comp-assembly-v1.md</code></li>
+<li><code>specs/autopilot-crash-recovery-v1.md</code></li>
+</ul>
+<p>Verify against <code>specs/audit-status.json</code> before acting.</p>
+<h2 id="known-open-issues-from-current-statemd">Known open issues from <code>current-state.md</code></h2>
+<ul>
+<li>Mac AMCC kernel panics / USB hub chain suspected.</li>
+<li>Azelma TTS voice distortion not yet diagnosed.</li>
+<li>Spec loops need watchdog recovery after Mac restart.</li>
+<li>Stale worktrees should be pruned periodically if they exist, but normal coding should not use worktrees.</li>
+</ul>
+<h2 id="refresh-checklist">Refresh checklist</h2>
+<p>Run/read these before answering current-status questions:</p>
+<pre><code class="language-bash">git status --short
+python3 - &lt;&lt;'PY'
+import json
+from collections import Counter
+p='specs/audit-status.json'
+data=json.load(open(p))
+specs=data.get('specs', data)
+print(Counter(v.get('pipeline_stage','unknown') for v in specs.values() if isinstance(v, dict)))
+PY
+</code></pre>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

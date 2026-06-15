@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>logs/decisions.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-durable-decisions">Gecko Durable Decisions</h1>
+<h2 id="2026-06-14-create-repo-native-wiki">2026-06-14 — Create repo-native wiki</h2>
+<p>Decision: Gecko durable project knowledge should live in this repo under <code>wiki/</code>, not in a machine-global <code>~/wiki</code> as the canonical location.</p>
+<p>Reason: fresh agents need versioned project-native orientation that travels with Gecko and can be updated alongside code/specs.</p>
+<p>Boundary:</p>
+<ul>
+<li>Project-specific durable knowledge: <code>wiki/</code> in this repo.</li>
+<li>Cross-project agent workflows: Hermes skills / <code>~/.hermes</code>.</li>
+<li>Scratch/cache or imported global notes: may live elsewhere, but not canonical for Gecko.</li>
+</ul>
+<h2 id="existing-decisions-inherited-from-project-docs">Existing decisions inherited from project docs</h2>
+<ul>
+<li>Canonical workspace is <code>/Users/oc/Documents/code/gecko-save-state-2026-04-05-1529</code>.</li>
+<li><code>main</code> is the normal working branch; no hidden worktrees for normal work.</li>
+<li>Stage 1 Genesis and Stage 5 Build are manual gates.</li>
+<li>UI/runtime completion requires real verification, not tests alone.</li>
+</ul>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>architecture/overview.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-architecture-overview">Gecko Architecture Overview</h1>
+<h2 id="product-shape">Product shape</h2>
+<p>Gecko is an AI-powered DAW with a web/desktop UI, C++ audio engine, mobile remote workflows, TTS, and an automated spec/build/test pipeline.</p>
+<h2 id="main-components">Main components</h2>
+<ul>
+<li><code>ui/</code>: Svelte + TypeScript frontend, Vite dev server on <code>:5173</code>.</li>
+<li><code>engine/</code>: C++/CMake/JUCE audio engine, WebSocket server on <code>:9847</code>.</li>
+<li><code>mobile/ios/</code>: SwiftUI iOS remote app.</li>
+<li><code>ai/</code>: ML/training/audio-processing scripts and pipelines.</li>
+<li><code>scripts/</code>: spec-loop, queue, build, test, and operational automation.</li>
+<li><code>specs/</code>: feature specs, research, audit logs, final-form docs, and <code>audit-status.json</code>.</li>
+<li><code>wiki/</code>: this orientation/knowledge layer.</li>
+</ul>
+<h2 id="services-and-ports">Services and ports</h2>
+<ul>
+<li><code>:5173</code> — Vite frontend</li>
+<li><code>:9847</code> — C++ engine WebSocket</li>
+<li><code>:9848</code> — Python TTS service</li>
+<li><code>:9999</code> — Codex queue server</li>
+</ul>
+<h2 id="critical-boundary-desktop-engine-vs-mobile-audio">Critical boundary: desktop engine vs mobile audio</h2>
+<p>The C++ engine and mobile WebAudio path are not the same runtime. A fix in <code>engine/</code> may have no effect on mobile audio. Always identify the failing runtime before changing code.</p>
+<h2 id="runtime-verification-principle">Runtime verification principle</h2>
+<p>Tests are necessary but not sufficient for UI/runtime claims. Gecko often has failures that pass tests but break in real use. Verify with real runtime, screenshot, service check, or artifact evidence before reporting done.</p>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>agents/orientation.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="fresh-agent-orientation">Fresh Agent Orientation</h1>
+<p>Use this checklist before doing Gecko work.</p>
+<h2 id="0-land-in-the-right-place">0. Land in the right place</h2>
+<p>Canonical repo:</p>
+<p><code>/Users/oc/Documents/code/gecko-save-state-2026-04-05-1529</code></p>
+<p>Reject hidden worktrees, backup clones, detached temp clones, and deprecated Aibleton folders for normal coding.</p>
+<h2 id="1-read-first">1. Read first</h2>
+<ol>
+<li><code>GECKO.md</code></li>
+<li><code>AGENTS.md</code></li>
+<li><code>wiki/HOME.md</code></li>
+<li><code>wiki/agents/rules.md</code></li>
+<li>Feature/concept/runbook page relevant to the task</li>
+<li>Current spec/code/test files relevant to the task</li>
+</ol>
+<h2 id="2-check-state-before-editing">2. Check state before editing</h2>
+<ul>
+<li><code>git status --short</code></li>
+<li>Relevant file mtimes/content.</li>
+<li><code>specs/audit-status.json</code> for pipeline status tasks.</li>
+<li>Running services if debugging runtime:</li>
+<li><code>:5173</code> Vite</li>
+<li><code>:9847</code> C++ engine</li>
+<li><code>:9848</code> TTS</li>
+<li><code>:9999</code> Codex queue</li>
+</ul>
+<h2 id="3-work-rule">3. Work rule</h2>
+<p>Do not report done from static code inspection alone.</p>
+<p>For product/UI/runtime work, verify with the running app or a real screenshot. Chrome/Vite and Gecko Desktop/Tauri are both in scope unless the user narrows scope.</p>
+<h2 id="4-update-docs-when-knowledge-changes">4. Update docs when knowledge changes</h2>
+<p>If you discover a durable project fact or pitfall, update this wiki. If you only completed a task, do not add a stale completion log here.</p>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

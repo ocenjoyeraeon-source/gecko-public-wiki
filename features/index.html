@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>features/index.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-feature-index">Gecko Feature Index</h1>
+<p>Use this as a map, not as live status truth. Verify each item against <code>specs/TRACKER.md</code>, <code>specs/audit-status.json</code>, individual specs, code, and tests.</p>
+<h2 id="core-areas">Core areas</h2>
+<ul>
+<li>Core AI Producer — parser, deterministic router, command executor, custom commands, producer hints.</li>
+<li>Gecko Autopilot — hands-free recording, take lifecycle, rapid-fire takes, bookmarks, comp assembly, crash recovery.</li>
+<li>Gecko Tune — real-time vocal pitch correction, PSOLA, FlexPitch, future formant/vibrato/MIDI target support.</li>
+<li>Isolated Take System — mobile remote recording, DTW alignment, cleanup, tone matching, onset detection.</li>
+<li>Guitar Hero / Audio-to-MIDI — training pipeline, AMT inference, confidence scoring, tab export.</li>
+<li>Final Form Drums — source-anchored / physically plausible drum rendering and shootouts.</li>
+<li>Stem Separation — htdemucs/MDX/roformer experiments and engine/UI integration.</li>
+<li>Recording/Comp/Warp — take lanes, waveform persistence, live edit, punch-in, warp, pitch, export.</li>
+<li>Audio Engine Core — I/O, MIDI, transport, metronome, tracks, session/project manager, WebSocket.</li>
+<li>TTS — Kokoro, Orpheus MLX/GGUF, browser audio queue.</li>
+<li>Mobile Remote — iOS app, cloudflared tunnel, remote panel, phone view, WebKit issues.</li>
+<li>Collab — project rooms, globe/feed, voice chat, jam server.</li>
+<li>Air Drums — gesture recognition, camera calibration, finger drum pad.</li>
+</ul>
+<h2 id="primary-tracker">Primary tracker</h2>
+<p><code>specs/TRACKER.md</code> has the broad feature matrix. It is useful but may lag current code; verify with source and runtime.</p>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>

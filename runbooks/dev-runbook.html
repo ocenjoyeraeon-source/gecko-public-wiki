@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>runbooks/dev-runbook.md — Gecko Wiki</title>
+<link rel='stylesheet' href='../assets/style.css'>
+<main>
+<nav><a href='../HOME.html'>Gecko Wiki Home</a> · <a href='../wiki/HOME.md'>Raw Markdown</a></nav>
+<h1 id="gecko-dev-runbook">Gecko Dev Runbook</h1>
+<h2 id="when-to-use">When to use</h2>
+<p>Use this for local development, runtime debugging, and basic health checks.</p>
+<h2 id="canonical-directory">Canonical directory</h2>
+<pre><code class="language-bash">cd /Users/oc/Documents/code/gecko-save-state-2026-04-05-1529
+</code></pre>
+<h2 id="check-services">Check services</h2>
+<pre><code class="language-bash">lsof -i :9847 | head -3   # C++ engine
+lsof -i :9848 | head -3   # TTS service
+lsof -i :5173 | head -3   # Vite dev server
+lsof -i :9999 | head -3   # Codex queue
+</code></pre>
+<h2 id="build-engine">Build engine</h2>
+<pre><code class="language-bash">/opt/homebrew/bin/cmake -S engine -B /tmp/gecko-build -DCMAKE_BUILD_TYPE=Release
+/opt/homebrew/bin/cmake --build /tmp/gecko-build --target AibletonEngine -j4
+</code></pre>
+<h2 id="start-engine">Start engine</h2>
+<pre><code class="language-bash">/tmp/gecko-build/AibletonEngine_artefacts/Release/AibletonEngine
+</code></pre>
+<p>Use tracked background process tooling for long-running servers. Do not use shell-level <code>&amp;</code> when the agent needs lifecycle/output tracking.</p>
+<h2 id="start-vite">Start Vite</h2>
+<pre><code class="language-bash">export PATH=&quot;/opt/homebrew/bin:$PATH&quot;
+npm --prefix ui run dev
+</code></pre>
+<h2 id="preflightcheckpoint-helpers">Preflight/checkpoint helpers</h2>
+<ul>
+<li><code>scripts/preflight.sh</code></li>
+<li><code>scripts/checkpoint.sh "short message" [--push]</code></li>
+</ul>
+<h2 id="verification-before-reporting-done">Verification before reporting done</h2>
+<ul>
+<li>Show changed files.</li>
+<li>Show test/build commands and outcomes.</li>
+<li>For UI/layout work, inspect actual Chrome/Vite and/or Desktop/Tauri screen.</li>
+<li>For audio/runtime work, verify the specific runtime path that was broken.</li>
+</ul>
+<div class='footer'>Generated from sanitized repo-local Gecko wiki Markdown. Canonical source remains private repo <code>wiki/</code>.</div>
+</main>
